@@ -1,5 +1,5 @@
 #!/usr/bin/env silc
-# UpstreamWatch, the silc.thoughtpivot.com loop example (THO-551). Everything
+# UpstreamWatch, the silc.thoughtpivot.com loop example. Everything
 # from `contract Release` down is the site's copy; the declarations above it
 # are the minimum the site's loop assumes.
 @version("0.8")

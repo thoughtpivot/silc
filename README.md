@@ -11,14 +11,13 @@ resembles, asks a local model, gates the answer and writes. The compiler routes
 each step to the engine built for it, prints the worst case before the first
 run and replays after a crash instead of doing the work twice.
 
-**Silc picks the best runtime for the job.** That is the power of Silc.
+**Silc picks the best runtime for the job.**
 
 ```text
 .silc intent  →  Rust compiler  →  Bun · CPython · Go workers  →  mmap IPC + UDS
 ```
 
-This README mirrors the story on
-[silc.thoughtpivot.com](https://silc.thoughtpivot.com). Every loop example below
+Every loop example below
 compiles on **0.8.0**. Cloud compute is target syntax and lives under
 [Roadmap / What's next](#roadmap--whats-next); it is **not** in 0.8.0.
 
@@ -59,7 +58,7 @@ lives in the same loop. This exact file builds and runs in CI:
 
 ```silc
 #!/usr/bin/env silc
-# UpstreamWatch, the silc.thoughtpivot.com loop example (THO-551).
+# UpstreamWatch, the silc.thoughtpivot.com loop example.
 @version("0.8")
 
 subset Emb384 of Vec[num32; 384];
@@ -354,8 +353,9 @@ a loop, the loop's guarantees cover every step it runs.
 | **Models** | `loop::ask` / `llm::complete` run on **silclm**, a pinned local Llama 3.2 3B Instruct model; answers must fit a typed contract |
 | **Text** | `text::score` ranks text from 0 to 1 deterministically (Go kernel inside a loop) |
 
-Every step above runs in one loop today. `text::score` also runs inside loops,
-but not in the same program as `tensor::infer`.
+Scraping, embeddings, nearest-match and model calls all run in one loop today.
+`text::score` runs inside loops too, but not yet in the same program as
+`tensor::infer`.
 
 ---
 
@@ -411,7 +411,6 @@ silc main.silc
 ```bash
 cd examples/core/scraperApp
 silc main.silc
-# open http://127.0.0.1:18110
 ```
 
 The first build provisions the pinned engines under `~/.silc/runtimes/`. Sources
