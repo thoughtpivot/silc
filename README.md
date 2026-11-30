@@ -437,14 +437,10 @@ scraping, text / tensors / models, run modes, and the quick start is **shipped**
 - Parse → validate → deterministic Tier 1/2 route → codegen → supervised run
 - `loop Name { loop::flow(...) }` with schedule / manual / on_mutation triggers
 - Fail-closed gates, keyed receipts, static bounds, pinned plans, replay
-- `/loops` inbox and `POST /mcp` when a schedule (or an `app`) is present
+- `/loops` inbox and `POST /mcp` when a schedule is present
 - Compiler-owned Bun / CPython / Go under `~/.silc/runtimes/`
 - Embeddings on CPU: `minilm-l6-v2` (384 normalized `num32` values) by default
 - Experimental `silc assist` ([ADR-008](docs/ADR-008-recursive-silclm-assist.md))
-
-An `app` synthesizes both surfaces: compiler-owned `ui::web` and `ui::terminal`.
-Authors declare routes only. The full UI catalog is in the agent contract:
-[`crates/silc/templates/AGENTS.md`](crates/silc/templates/AGENTS.md).
 
 ### Executable operations
 

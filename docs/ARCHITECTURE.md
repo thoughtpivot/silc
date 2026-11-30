@@ -32,8 +32,9 @@ The normative language surface lives in [SILC-LANGUAGE.md](SILC-LANGUAGE.md)
 and the vocabulary in [GLOSSARY.md](GLOSSARY.md). The exhaustive 0.8.0 authoring
 and UI API contract (language constructs, executable operations, and the
 dual-surface primitive catalog) lives in
-[`crates/silc/templates/AGENTS.md`](../crates/silc/templates/AGENTS.md) and is
-summarized in the root [README](../README.md). Compiler sources
+[`crates/silc/templates/AGENTS.md`](../crates/silc/templates/AGENTS.md)
+and [ADR-003](ADR-003-declarative-ui.md). The root README covers the loop story
+and lists executable operations; it does not carry the UI catalog. Compiler sources
 (`UI_COMPONENT_CATALOG`, `GAME_NODE_CATALOG`, `LOOP_NODE_CATALOG`,
 `registry::executable_ops()`) remain authoritative; documentation conformance tests fail on
 drift, including on hard-coded catalog counts in prose.

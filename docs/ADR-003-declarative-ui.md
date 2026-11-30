@@ -14,7 +14,7 @@
   for author-declared `ui::web` / `ui::terminal` / `method serve()` mechanics.
 - **Canonical:** [`UI_COMPONENT_CATALOG`](../crates/sil-core/src/ui.rs);
   rendered lines via `format_component_catalog_line` in
-  [`AGENTS.md`](../crates/silc/templates/AGENTS.md) and the root README.
+  [`AGENTS.md`](../crates/silc/templates/AGENTS.md).
 
 ## Context
 
@@ -85,7 +85,6 @@ Do **not** duplicate the full catalog in this ADR. Source of truth:
 
 - `UI_COMPONENT_CATALOG` in [`crates/sil-core/src/ui.rs`](../crates/sil-core/src/ui.rs)
 - Canonical rendered lines in [`crates/silc/templates/AGENTS.md`](../crates/silc/templates/AGENTS.md)
-  and the root [README](../README.md)
 - Drift fails `docs_conformance` tests
 
 Every builtin is dual-surface (`web+terminal`).

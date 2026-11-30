@@ -3,12 +3,12 @@
 //!
 //! Sources of truth remain the catalogs and `executable_ops()` in sil-core. The
 //! AGENTS template must list every catalog entry, every executable operation,
-//! and the generated game closed-enum paragraph. The root README is a
-//! high-level white paper: it must list executable operations, state
-//! dual-surface synthesis, and point agents at AGENTS.md for the full catalog.
-//! Every example `AGENTS.md` must embed the template common block
-//! byte-for-byte. Author-facing prose must use the full-word vocabulary from
-//! `docs/GLOSSARY.md` and must not hard-code catalog sizes.
+//! and the generated game closed-enum paragraph. Dual-surface terms and the UI
+//! primitive catalog live in that template and in `docs/ADR-003-declarative-ui.md`.
+//! The root README is the loop story: it lists executable operations and must
+//! not carry those UI terms. Every example `AGENTS.md` must embed the template
+//! common block byte-for-byte. Author-facing prose must use the full-word
+//! vocabulary from `docs/GLOSSARY.md` and must not hard-code catalog sizes.
 
 use std::fs;
 use std::path::PathBuf;
@@ -182,6 +182,7 @@ fn loop_catalog_lines_present_in_agents_template() {
 #[test]
 fn ui_catalog_lines_present_in_agents_template() {
     let template = read_workspace("crates/silc/templates/AGENTS.md");
+    let adr = read_workspace("docs/ADR-003-declarative-ui.md");
     let readme = read_workspace("README.md");
 
     assert_eq!(
@@ -203,16 +204,22 @@ fn ui_catalog_lines_present_in_agents_template() {
         );
     }
 
-    // White-paper README points agents at the full catalog rather than
-    // mirroring every option/event line.
+    // The catalog reference is ADR-003 plus the rendered lines in AGENTS.md.
+    // The README is the loop story and does not carry the UI catalog.
     assert!(
-        readme.contains("crates/silc/templates/AGENTS.md"),
-        "README must link the AGENTS template for the full UI catalog"
+        adr.contains("UI primitive catalog"),
+        "ADR-003 must name the UI primitive catalog"
     );
     assert!(
-        readme.contains("UI catalog") || readme.contains("UI primitive"),
-        "README must mention the UI catalog / primitives"
+        adr.contains("crates/silc/templates/AGENTS.md"),
+        "ADR-003 must point at the AGENTS template for the rendered catalog"
     );
+    for needle in ["ui::web", "ui::terminal", "UI catalog", "UI primitive"] {
+        assert!(
+            !readme.contains(needle),
+            "README must not carry `{needle}`; it belongs in AGENTS.md and ADR-003"
+        );
+    }
 }
 
 #[test]
@@ -233,7 +240,7 @@ fn executable_ops_listed_in_template_and_readme() {
 #[test]
 fn closed_enums_and_dual_surface_invariant_documented() {
     let template = read_workspace("crates/silc/templates/AGENTS.md");
-    let readme = read_workspace("README.md");
+    let adr = read_workspace("docs/ADR-003-declarative-ui.md");
 
     // Full closed-enum tables live in AGENTS.md (canonical agent contract).
     assert!(
@@ -257,7 +264,7 @@ fn closed_enums_and_dual_surface_invariant_documented() {
         "AGENTS must list closed :size values"
     );
 
-    for (label, doc) in [("AGENTS", &template), ("README", &readme)] {
+    for (label, doc) in [("AGENTS", &template), ("ADR-003", &adr)] {
         assert!(
             doc.contains("ui::web") && doc.contains("ui::terminal"),
             "{label} must mention both surfaces"
