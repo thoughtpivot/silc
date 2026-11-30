@@ -183,8 +183,9 @@ Pre-0.4.0 programs authored `method serve() { ui::web … ==> ui::terminal … }
 forms are rejected by the 0.4.0 parser; see ADR-009.
 
 The exhaustive agent-facing contract (types, operations, the UI primitive catalog) lives
-in [`crates/silc/templates/AGENTS.md`](../crates/silc/templates/AGENTS.md) and is
-mirrored in the root [README](../README.md).
+in [`crates/silc/templates/AGENTS.md`](../crates/silc/templates/AGENTS.md).
+The UI decision is [ADR-003](ADR-003-declarative-ui.md). The root README does not
+carry the UI catalog.
 
 Pipeline feed semantics: [ADR-007](ADR-007-pipeline-feeds.md).
 
