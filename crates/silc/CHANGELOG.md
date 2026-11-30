@@ -3,6 +3,12 @@
 All notable changes to Silc are documented here.
 Silc remains pre-1.0; this project follows SemVer 0.x with Conventional Commits.
 
+## [0.8.1](https://github.com/thoughtpivot/silc/compare/silc-v0.8.0...silc-v0.8.1) - 2026-11-30
+
+### Other
+
+- refresh README to match the Silc story (THO-592) ([#35](https://github.com/thoughtpivot/silc/pull/35))
+
 ## [0.7.1](https://github.com/thoughtpivot/silc/compare/silc-v0.6.0...silc-v0.7.1) - 2026-11-25
 
 ### Added
