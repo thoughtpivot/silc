@@ -357,12 +357,6 @@ a loop, the loop's guarantees cover every step it runs.
 Every step above runs in one loop today. `text::score` also runs inside loops,
 but not in the same program as `tensor::infer`.
 
-Author-facing executable operations:
-
-`service::http`, `text::score`, `llm::complete`,
-`scrape::page`, `scrape::site`, `scrape::select`, `scrape::render`,
-`scrape::extract`, `doc::extract`, `tensor::tokenize`, `tensor::infer`.
-
 ---
 
 ## Run it two ways
@@ -448,10 +442,19 @@ scraping, text / tensors / models, run modes, and the quick start is **shipped**
 - Embeddings on CPU: `minilm-l6-v2` (384 normalized `num32` values) by default
 - Experimental `silc assist` ([ADR-008](docs/ADR-008-recursive-silclm-assist.md))
 
-Authoring contract for agents:
+An `app` synthesizes both surfaces: compiler-owned `ui::web` and `ui::terminal`.
+Authors declare routes only. The full UI catalog is in the agent contract:
 [`crates/silc/templates/AGENTS.md`](crates/silc/templates/AGENTS.md).
 
-### Boundaries
+### Executable operations
+
+Author-facing operations that run today:
+
+`service::http`, `text::score`, `llm::complete`,
+`scrape::page`, `scrape::site`, `scrape::select`, `scrape::render`,
+`scrape::extract`, `doc::extract`, `tensor::tokenize`, `tensor::infer`.
+
+**Boundaries**
 
 - Broader pipeline namespaces (`http::*`, `html::*`, `numpy::*`, `pandas::*`, …)
   are stub-only: they parse/route/emit but do not execute
