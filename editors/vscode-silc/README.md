@@ -77,3 +77,7 @@ Keywords must stay in sync with the lexer in
 `crates/sil-core/src/program.rs`. Hover docs for keywords/types live in
 `crates/sil-ide/src/docs.rs`. Bump `version` in `package.json` and re-run
 `install.sh` after editing the grammar or client.
+
+## License
+
+Apache-2.0 — see [LICENSE](../../LICENSE).
